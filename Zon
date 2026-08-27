@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090f">
+<title>SONORA</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+ --bg:#08080d;
+ --card:#111119;
+ --card2:#181822;
+ --line:#292936;
+ --text:#fff;
+ --muted:#9b9ba9;
+ --purple:#8b5cf6;
+ --cyan:#22d3ee;
+ --red:#ef4444;
+}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+}
+
+button,input,textarea{font:inherit}
+
+button{
+ cursor:pointer;
+}
+
+.app{
+ min-height:100vh;
+ padding-bottom:90px;
+}
+
+header{
+ height:65px;
+ position:sticky;
+ top:0;
+ z-index:20;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 20px;
+ background:rgba(8,8,13,.94);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line);
+}
+
+.logo{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:4px;
+}
+
+.logo b{
+ color:var(--purple);
+}
+
+.header-buttons{
+ display:flex;
+ gap:8px;
+}
+
+.btn{
+ border:1px solid var(--line);
+ background:var(--card);
+ color:#fff;
+ padding:10px 14px;
+ border-radius:10px;
+}
+
+.btn:hover{
+ border-color:var(--purple);
+}
+
+.primary{
+ border:0;
+ background:linear-gradient(135deg,var(--purple),#6d45d8);
+}
+
+.danger{
+ color:#ff8c9b;
+ border-color:#642532;
+ background:#241117;
+}
+
+.layout{
+ max-width:1400px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:220px 1fr;
+}
+
+aside{
+ min-height:calc(100vh - 65px);
+ border-right:1px solid var(--line);
+ padding:18px 12px;
+}
+
+nav button{
+ display:block;
+ width:100%;
+ border:0;
+ background:transparent;
+ color:var(--muted);
+ text-align:left;
+ padding:13px;
+ border-radius:10px;
+ margin-bottom:5px;
+}
+
+nav button:hover,
+nav button.active{
+ color:#fff;
+ background:var(--card2);
+}
+
+main{
+ padding:25px;
+}
+
+.hero{
+ padding:40px;
+ border:1px solid var(--line);
+ border-radius:25px;
+ background:
+ radial-gradient(circle at 80% 20%,#37216c,transparent 35%),
+ linear-gradient(135deg,#171126,#0e1b20);
+}
+
+.hero h1{
+ font-size:clamp(36px,6vw,65px);
+ margin:10px 0;
+}
+
+.hero p{
+ color:var(--muted);
+ max-width:650px;
+ line-height:1.6;
+}
+
+.section{
+ margin-top:30px;
+}
+
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:15px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+ gap:15px;
+}
+
+.card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:17px;
+ overflow:hidden;
+}
+
+.art{
+ aspect-ratio:1;
+ display:grid;
+ place-items:center;
+ font-size:45px;
+ background:linear-gradient(135deg,#35245e,#123e48);
+}
+
+.card-body{
+ padding:14px;
+}
+
+.title{
+ font-weight:bold;
+ margin-bottom:5px;
+}
+
+.muted{
+ color:var(--muted);
+ font-size:13px;
+}
+
+.actions{
+ display:flex;
+ gap:8px;
+ margin-top:12px;
+}
+
+.actions .btn{
+ flex:1;
+}
+
+.form{
+ max-width:500px;
+ margin:40px auto;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:28px;
+}
+
+label{
+ display:block;
+ color:var(--muted);
+ font-size:13px;
+ margin:15px 0 7px;
+}
+
+input,textarea{
+ width:100%;
+ padding:13px;
+ border-radius:10px;
+ border:1px solid var(--line);
+ background:#09090e;
+ color:#fff;
+}
+
+textarea{
+ resize:vertical;
+}
+
+.form .btn{
+ width:100%;
+ margin-top:14px;
+}
+
+.profile{
+ display:flex;
+ gap:25px;
+ align-items:center;
+ padding:25px;
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:20px;
+}
+
+.avatar{
+ width:120px;
+ height:120px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:38px;
+ font-weight:bold;
+ color:#08080d;
+ background:linear-gradient(135deg,var(--purple),var(--cyan));
+}
+
+.stats{
+ display:flex;
+ gap:25px;
+ margin-top:15px;
+}
+
+.stats strong{
+ display:block;
+ font-size:20px;
+}
+
+.notice{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:18px;
+}
+
+.metrics{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+ gap:15px;
+}
+
+.metric{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:15px;
+ padding:20px;
+}
+
+.metric strong{
+ display:block;
+ font-size:30px;
+ margin-top:7px;
+}
+
+.table{
+ width:100%;
+ border-collapse:collapse;
+ background:var(--card);
+ border:1px solid var(--line);
+}
+
+.table th,
+.table td{
+ padding:13px;
+ border-bottom:1px solid var(--line);
+ text-align:left;
+}
+
+.table th{
+ color:var(--muted);
+}
+
+.player{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:50;
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:11px 18px;
+ background:rgba(17,17,25,.97);
+ border-top:1px solid var(--line);
+}
+
+.player-info{
+ min-width:180px;
+}
+
+.play{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ border:0;
+}
+
+.bar{
+ height:5px;
+ flex:1;
+ background:#30303a;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.bar i{
+ display:block;
+ width:38%;
+ height:100%;
+ background:linear-gradient(90deg,var(--purple),var(--cyan));
+}
+
+.support-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+
+.hidden{
+ display:none!important;
+}
+
+@media(max-width:800px){
+
+ .layout{
+  display:block;
+ }
+
+ aside{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:40;
+  min-height:auto;
+  padding:5px;
+  background:rgba(8,8,13,.97);
+  border-top:1px solid var(--line);
+  border-right:0;
+ }
+
+ nav{
+  display:flex;
+  justify-content:space-around;
+ }
+
+ nav button{
+  text-align:center;
+  font-size:11px;
+  margin:0;
+ }
+
+ main{
+  padding:16px;
+  padding-bottom:100px;
+ }
+
+ .hero{
+  padding:25px;
+ }
+
+ .profile{
+  flex-direction:column;
+  text-align:center;
+ }
+
+ .player-info{
+  min-width:90px;
+ }
+
+ .support-grid{
+  grid-template-columns:1fr;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script>
+
+/* =====================================================
+   SONORA
+   Música + Comunidade
+   ===================================================== */
+
+
+/* =========================
+   CONFIGURAÇÃO
+   ========================= */
+
+const ADMIN_PASSWORD = "S0nora-Admin-2026!";
+
+
+/* =========================
+   DADOS
+   ========================= */
+
+const music = [
+
+ {
+  id:1,
+  name:"Horizonte",
+  artist:"Luna Vale",
+  genre:"Pop",
+  icon:"✦",
+  plays:"128 mil"
+ },
+
+ {
+  id:2,
+  name:"Neon Nights",
+  artist:"Kairo",
+  genre
